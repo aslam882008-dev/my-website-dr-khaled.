@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-medical-primary: #3B2E6E;
+  --color-medical-secondary: #5A4FCF;
+  --color-medical-accent: #F08A8A;
+  --color-medical-cyan: #6EC1E4;
+  --color-medical-bg: #0F0C1A;
+  --color-medical-bg-alt: #161226;
+  --color-medical-gold: #fbbf24;
+  --color-medical-text: #E2E8F0;
+  --color-medical-text-muted: #94A3B8;
+}
+
+@layer base {
+  body {
+    @apply bg-medical-bg text-medical-text antialiased overflow-x-hidden;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-medical-secondary via-medical-accent to-medical-cyan bg-clip-text text-transparent;
+  }
+
+  .text-gold-gradient {
+    @apply bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 bg-clip-text text-transparent;
+  }
+  
+  .bg-medical-gradient {
+    @apply bg-[radial-gradient(circle_at_center,_#161226_0%,_#0F0C1A_100%)];
+  }
+
+  .bg-medical-section {
+    @apply bg-medical-bg-alt/80 backdrop-blur-3xl;
+  }
+
+  .animated-gradient {
+    background: linear-gradient(-45deg, #0F0C1A, #161226, #3B2E6E20, #0F0C1A);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+  }
+
+  .btn-primary {
+    @apply px-12 py-5 bg-gradient-to-r from-medical-secondary to-medical-accent text-white rounded-full font-black text-lg shadow-[0_0_30px_rgba(90,79,207,0.3)] hover:shadow-[0_0_50px_rgba(240,138,138,0.5)] hover:scale-105 active:scale-95 transition-all duration-500 relative overflow-hidden;
+  }
+}
